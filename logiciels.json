@@ -92,7 +92,6 @@
       "nom": "Konektis Resto",
       "icone": "utensils",
       "statut": "production",
-      "theme": "resto",
       "visuel": "telephones",
       "accroche": "Vos clients commandent depuis leur table.",
       "description": "Le client scanne le code de sa table, choisit son plat et envoie sa commande. La salle, la cuisine et la caisse suivent tout en direct.",
@@ -188,7 +187,6 @@
       "nom": "Clinique LAN",
       "icone": "stethoscope",
       "statut": "production",
-      "theme": "clinique",
       "visuel": "reseau",
       "accroche": "Toute la clinique autour du même dossier.",
       "description": "L'accueil, les médecins, le laboratoire et la caisse travaillent ensemble. Chaque patient est suivi de son arrivée à ses résultats.",
@@ -251,6 +249,22 @@
           "texte": "Une copie se fait automatiquement chaque jour sur le PC de la clinique."
         }
       ]
+    }
+  ],
+  "partenaires": [
+    {
+      "nom": "Centre Hospitalier La Révérence",
+      "type": "Établissement de santé",
+      "logo": "images/partenaire-la-reverence.webp",
+      "largeur": 931,
+      "hauteur": 275
+    },
+    {
+      "nom": "Perpétuel, Complexe Médicale de Silo",
+      "type": "Établissement de santé",
+      "logo": "images/partenaire-perpetuel.webp",
+      "largeur": 712,
+      "hauteur": 712
     }
   ]
 }

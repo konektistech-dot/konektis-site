@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Konektis Technologie &amp; Connectivité : création de logiciels</title>
 <meta name="description" content="Konektis crée des logiciels simples pour les commerces, les écoles, les entreprises et les particuliers. Ils fonctionnent même sans internet.">
-<meta name="theme-color" content="#0c0a0a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
   <nav class="capsule" aria-label="Menu principal">
     <a class="marque" href="index.html" aria-label="Konektis, accueil"><img src="images/symbole.webp?v=2" alt="" width="40" height="35"></a>
-    <a href="#accueil" data-nav="accueil"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#house"/></svg><span>Accueil</span></a>
-    <a href="#histoire" data-nav="histoire"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#book-open"/></svg><span>Histoire</span></a>
-    <a href="#logiciels" data-nav="logiciels"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#app-window"/></svg><span>Logiciels</span></a>
-    <a href="#avis" data-nav="avis"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#star"/></svg><span>Avis</span></a>
-    <a href="#contribuer" class="large" data-nav="contribuer"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#hand-heart"/></svg><span>Contribuer</span></a>
-    <a href="#contact" data-nav="contact"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#message-circle"/></svg><span>Contact</span></a>
+    <a href="#accueil" data-nav="accueil"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#house"/></svg><span>Accueil</span></a>
+    <a href="#histoire" data-nav="histoire"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#book-open"/></svg><span>Histoire</span></a>
+    <a href="#logiciels" data-nav="logiciels"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#app-window"/></svg><span>Logiciels</span></a>
+    <a href="#avis" data-nav="avis"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#star"/></svg><span>Avis</span></a>
+    <a href="partenaires.html" class="large" data-nav="partenaires"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#handshake"/></svg><span>Partenaires</span></a>
+    <a href="#contribuer" class="large" data-nav="contribuer"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#hand-heart"/></svg><span>Contribuer</span></a>
+    <a href="#contact" data-nav="contact"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#message-circle"/></svg><span>Contact</span></a>
   </nav>
 <main id="contenu">
   <section class="hero" id="accueil">
-    <canvas id="relief" aria-hidden="true"></canvas>
+    <canvas class="rubans" data-rubans="accueil" aria-hidden="true"></canvas>
     <div class="hero-texte">
       <h1><span>Connectivité</span> <span>sans limite</span></h1>
       <p>Konektis crée des logiciels simples pour les particuliers, les commerces, les écoles et les entreprises. Ils continuent de travailler, même quand internet s'arrête.</p>
@@ -56,13 +57,15 @@
     </div>
   </section>
 
-  <section id="logiciels">
+  <section id="logiciels" class="rouge-bloc">
+    <canvas class="rubans" data-rubans="bloc" aria-hidden="true"></canvas>
     <h2>Nos logiciels</h2>
     <div id="liste" aria-live="polite"><p class="vide">Chargement…</p></div>
     <noscript><p>Activez JavaScript pour afficher la liste des logiciels.</p></noscript>
   </section>
 
-  <section id="avis">
+  <section id="avis" class="avis-section">
+    <canvas class="rubans" data-rubans="avis" aria-hidden="true"></canvas>
     <h2>Ce que disent nos clients</h2>
     <div class="avis-zone">
       <div id="avis-liste"></div>
@@ -78,18 +81,25 @@
         <label>Votre avis <textarea name="texte" rows="4" required maxlength="600" placeholder="Ce qui vous aide, ce qu'on peut améliorer…"></textarea></label>
         <div hidden><label>Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
         <label class="case"><input type="checkbox" required> J'accepte que Konektis publie mon nom et mon avis sur ce site.</label>
-        <button type="submit" class="btn"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#message-circle"/></svg> Envoyer par WhatsApp</button>
+        <button type="submit" class="btn"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#message-circle"/></svg> Envoyer par WhatsApp</button>
         <p class="note">WhatsApp s'ouvre avec votre avis déjà écrit. Nous le publions après l'avoir lu.</p>
       </form>
     </div>
   </section>
 
-  <section id="contribuer">
+  <section id="partenaires">
+    <h2>Ils ont travaillé avec nous</h2>
+    <div class="partenaires" data-partenaires></div>
+    <p class="suite"><a class="lien" href="partenaires.html">Voir nos partenaires</a></p>
+  </section>
+
+  <section id="contribuer" class="rouge-bloc">
+    <canvas class="rubans" data-rubans="bloc" aria-hidden="true"></canvas>
     <h2>Construisez Konektis avec nous</h2>
     <div class="voies">
-      <a data-message="Bonjour, je souhaite travailler avec Konektis. Mon nom et mon métier : "><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#briefcase"/></svg><h3>Travailler avec nous</h3><p>Développeurs, techniciens, stagiaires et vendeurs : présentez-nous votre parcours.</p><b>Proposer ma candidature <svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#arrow-right"/></svg></b></a>
-      <a data-message="Bonjour, je souhaite devenir partenaire de Konektis. Mon nom et mon entreprise : "><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#handshake"/></svg><h3>Devenir partenaire</h3><p>Revendeurs et entreprises : parlons de ce que nous pouvons faire ensemble.</p><b>Proposer un partenariat <svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#arrow-right"/></svg></b></a>
-      <a data-message="Bonjour, je souhaite aider Konektis (tests ou idées). Mon nom : "><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#lightbulb"/></svg><h3>Aider autrement</h3><p>Testez nos logiciels et partagez vos idées pour les améliorer.</p><b>Partager une idée <svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#arrow-right"/></svg></b></a>
+      <a data-message="Bonjour, je souhaite travailler avec Konektis. Mon nom et mon métier : "><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#briefcase"/></svg><h3>Travailler avec nous</h3><p>Développeurs, techniciens, stagiaires et vendeurs : présentez-nous votre parcours.</p><b>Proposer ma candidature <svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#arrow-right"/></svg></b></a>
+      <a data-message="Bonjour, je souhaite devenir partenaire de Konektis. Mon nom et mon entreprise : "><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#handshake"/></svg><h3>Devenir partenaire</h3><p>Revendeurs et entreprises : parlons de ce que nous pouvons faire ensemble.</p><b>Proposer un partenariat <svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#arrow-right"/></svg></b></a>
+      <a data-message="Bonjour, je souhaite aider Konektis (tests ou idées). Mon nom : "><svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#lightbulb"/></svg><h3>Aider autrement</h3><p>Testez nos logiciels et partagez vos idées pour les améliorer.</p><b>Partager une idée <svg class="ic" aria-hidden="true"><use href="icones.svg?v=7#arrow-right"/></svg></b></a>
     </div>
   </section>
 
@@ -102,6 +112,6 @@
   <p><strong>Konektis</strong> Technologie &amp; Connectivité</p>
   <a href="#accueil">Haut de page</a>
 </footer>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
