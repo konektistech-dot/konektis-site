@@ -1,5 +1,11 @@
 {
-  "contact": { "telephone": "+509 5810-1641", "whatsapp": "+509 5810-1641", "email": "konektis.tech@gmail.com", "adresse": "" },
+  "contact": {
+    "telephone": "+509 5810-1641",
+    "whatsapp": "+509 5810-1641",
+    "email": "konektis.tech@gmail.com",
+    "adresse": ""
+  },
+  "avisUrl": "https://script.google.com/macros/s/AKfycbzy9HoKNLnKK-MixeqwTRgfEeqen5bd0s7RMMJxYWYvpKEVGuXndeeHvpDNvEPF6ePO/exec",
   "logiciels": [
     {
       "id": "gestion-de-caisse-pro",
@@ -11,26 +17,238 @@
       "licence": "Essai gratuit de 15 jours, puis licence payante. Une clé par poste.",
       "usage": "Il remplace le cahier, la calculatrice et les papiers volants. Vous touchez un article, vous encaissez, le ticket s'imprime. Le stock, les crédits et les rapports se mettent à jour tout seuls.",
       "benefices": [
-        { "icone": "wifi-off", "titre": "Vendez même sans internet", "texte": "Le logiciel est installé sur votre PC. Une coupure de réseau n'arrête pas la caisse." },
-        { "icone": "wallet", "titre": "Retrouvez chaque crédit", "texte": "Vous voyez qui doit combien et depuis quand. Un rappel part par WhatsApp en quelques secondes." },
-        { "icone": "package", "titre": "Évitez les ruptures", "texte": "Chaque vente retire l'article du stock. Une alerte vous prévient quand il faut racheter." },
-        { "icone": "chart-column", "titre": "Connaissez votre vrai bénéfice", "texte": "Les rapports enlèvent le coût des articles et les dépenses. Vous voyez ce que vous gagnez vraiment." },
-        { "icone": "users", "titre": "Confiez la caisse sereinement", "texte": "Chaque employé a son compte et son code. Le caissier vend, vous gardez les réglages et les annulations." },
-        { "icone": "hard-drive-download", "titre": "Gardez vos données à l'abri", "texte": "Une copie se fait automatiquement toutes les 5 minutes sur votre PC, puis à la fermeture." }
+        {
+          "icone": "wifi-off",
+          "titre": "Vendez même sans internet",
+          "texte": "Le logiciel est installé sur votre PC. Une coupure de réseau n'arrête pas la caisse."
+        },
+        {
+          "icone": "wallet",
+          "titre": "Retrouvez chaque crédit",
+          "texte": "Vous voyez qui doit combien et depuis quand. Un rappel part par WhatsApp en quelques secondes."
+        },
+        {
+          "icone": "package",
+          "titre": "Évitez les ruptures",
+          "texte": "Chaque vente retire l'article du stock. Une alerte vous prévient quand il faut racheter."
+        },
+        {
+          "icone": "chart-column",
+          "titre": "Connaissez votre vrai bénéfice",
+          "texte": "Les rapports enlèvent le coût des articles et les dépenses. Vous voyez ce que vous gagnez vraiment."
+        },
+        {
+          "icone": "users",
+          "titre": "Confiez la caisse sereinement",
+          "texte": "Chaque employé a son compte et son code. Le caissier vend, vous gardez les réglages et les annulations."
+        },
+        {
+          "icone": "hard-drive-download",
+          "titre": "Gardez vos données à l'abri",
+          "texte": "Une copie se fait automatiquement toutes les 5 minutes sur votre PC, puis à la fermeture."
+        }
       ],
       "captures": [
-        { "image": "images/caisse.webp", "titre": "La caisse", "texte": "Touchez les articles ou scannez leur code. Le total, la remise et la monnaie à rendre se calculent seuls." },
-        { "image": "images/rapports.webp", "titre": "Les rapports", "texte": "Ventes, marges, dépenses et bénéfice du mois, avec les produits qui se vendent le mieux." },
-        { "image": "images/credits.webp", "titre": "Les crédits", "texte": "La liste des clients qui vous doivent de l'argent, avec le détail et les versements." },
-        { "image": "images/stock.webp", "titre": "Le stock", "texte": "Les quantités, la valeur de la marchandise et les articles bientôt épuisés." },
-        { "image": "images/depenses.webp", "titre": "Les dépenses", "texte": "Loyer, électricité, carburant, transport : tout ce qui sort est noté et classé." }
+        {
+          "image": "images/caisse.webp",
+          "titre": "La caisse",
+          "texte": "Touchez les articles ou scannez leur code. Le total, la remise et la monnaie à rendre se calculent seuls."
+        },
+        {
+          "image": "images/rapports.webp",
+          "titre": "Les rapports",
+          "texte": "Ventes, marges, dépenses et bénéfice du mois, avec les produits qui se vendent le mieux."
+        },
+        {
+          "image": "images/credits.webp",
+          "titre": "Les crédits",
+          "texte": "La liste des clients qui vous doivent de l'argent, avec le détail et les versements."
+        },
+        {
+          "image": "images/stock.webp",
+          "titre": "Le stock",
+          "texte": "Les quantités, la valeur de la marchandise et les articles bientôt épuisés."
+        },
+        {
+          "image": "images/depenses.webp",
+          "titre": "Les dépenses",
+          "texte": "Loyer, électricité, carburant, transport : tout ce qui sort est noté et classé."
+        }
       ],
       "versions": [
         {
           "numero": "1.3.0",
           "date": "2026-12-29",
           "lien": "https://github.com/konektistech-dot/konektis-site/releases/download/v1.3.0/Installer-Gestion-Caisse-POS-1.3.0.exe",
-          "nouveautes": ["Essai gratuit de 15 jours", "Activation par clé, sans internet"]
+          "nouveautes": [
+            "Essai gratuit de 15 jours",
+            "Activation par clé, sans internet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "konektis-resto",
+      "nom": "Konektis Resto",
+      "icone": "utensils",
+      "statut": "production",
+      "theme": "resto",
+      "visuel": "telephones",
+      "accroche": "Vos clients commandent depuis leur table.",
+      "description": "Le client scanne le code de sa table, choisit son plat et envoie sa commande. La salle, la cuisine et la caisse suivent tout en direct.",
+      "systeme": "Un PC Windows et le Wi-Fi du restaurant, sans internet",
+      "usage": "Il relie toute l'équipe d'un restaurant. Fini les commandes perdues entre la salle et la cuisine : chaque plat est suivi, de la table jusqu'au paiement.",
+      "parcours": {
+        "titre": "Une commande, de la table à la caisse",
+        "etapes": [
+          {
+            "icone": "qr-code",
+            "titre": "Le client scanne",
+            "texte": "Le menu s'ouvre sur son téléphone. Il n'a rien à installer."
+          },
+          {
+            "icone": "users",
+            "titre": "Le serveur valide",
+            "texte": "La commande s'affiche en salle. Un toucher suffit pour l'accepter."
+          },
+          {
+            "icone": "chef-hat",
+            "titre": "La cuisine prépare",
+            "texte": "Le ticket arrive à l'écran, trié entre la cuisine, le bar et les desserts."
+          },
+          {
+            "icone": "wallet",
+            "titre": "La caisse encaisse",
+            "texte": "Chacun peut payer sa part, en gourdes ou en dollars."
+          }
+        ]
+      },
+      "benefices": [
+        {
+          "icone": "languages",
+          "titre": "Un menu en trois langues",
+          "texte": "Le client choisit le français, le créole ou l'anglais sur son téléphone."
+        },
+        {
+          "icone": "wifi-off",
+          "titre": "Servez sans internet",
+          "texte": "Tout passe par le Wi-Fi du restaurant. Une coupure de réseau n'arrête pas le service."
+        },
+        {
+          "icone": "wallet",
+          "titre": "Acceptez tous vos paiements",
+          "texte": "Espèces, carte, MonCash et NatCash, avec le détail de chaque mode à la clôture."
+        },
+        {
+          "icone": "package",
+          "titre": "Suivez vos ingrédients",
+          "texte": "Chaque plat vendu retire sa recette du stock. Une alerte signale ce qui va manquer."
+        },
+        {
+          "icone": "gift",
+          "titre": "Faites revenir vos clients",
+          "texte": "Ils gagnent des points à chaque visite et les échangent contre un cadeau."
+        },
+        {
+          "icone": "lock",
+          "titre": "Gardez le contrôle",
+          "texte": "Les remises et les annulations demandent le code du gérant, et tout est noté dans un journal."
+        }
+      ],
+      "captures": [
+        {
+          "image": "images/resto-cuisine.webp",
+          "titre": "La cuisine",
+          "texte": "Chaque ticket montre la table, les plats et les choix du client. Un bouton pour démarrer, un autre quand c'est prêt."
+        },
+        {
+          "image": "images/resto-salle.webp",
+          "titre": "La salle",
+          "texte": "Les tables libres et occupées, les commandes à valider et les plats prêts à servir."
+        },
+        {
+          "image": "images/resto-caisse.webp",
+          "titre": "La caisse",
+          "texte": "Le détail de l'addition, la part de chaque personne et le mode de paiement."
+        },
+        {
+          "image": "images/resto-qr.webp",
+          "titre": "Les cartes QR",
+          "texte": "Une carte par table, prête à imprimer et à poser."
+        },
+        {
+          "image": "images/resto-stock.webp",
+          "titre": "Le stock",
+          "texte": "Les quantités qui restent en cuisine, avec un seuil d'alerte pour chaque ingrédient."
+        }
+      ]
+    },
+    {
+      "id": "clinique-lan",
+      "nom": "Clinique LAN",
+      "icone": "stethoscope",
+      "statut": "production",
+      "theme": "clinique",
+      "visuel": "reseau",
+      "accroche": "Toute la clinique autour du même dossier.",
+      "description": "L'accueil, les médecins, le laboratoire et la caisse travaillent ensemble. Chaque patient est suivi de son arrivée à ses résultats.",
+      "systeme": "Un PC Windows pour le serveur, un navigateur sur les autres postes, sans internet",
+      "usage": "Il remplace les fiches papier qui passent d'un bureau à l'autre. Chaque poste voit ce qui le concerne, au bon moment, et le dossier du patient reste au même endroit.",
+      "parcours": {
+        "titre": "Le parcours d'un patient",
+        "etapes": [
+          {
+            "icone": "clipboard-list",
+            "titre": "L'accueil l'enregistre",
+            "texte": "Son dossier est retrouvé ou créé, puis il est orienté vers le bon médecin."
+          },
+          {
+            "icone": "ticket",
+            "titre": "La caisse encaisse",
+            "texte": "Après le paiement, il reçoit son numéro de passage. Une urgence n'attend pas la caisse."
+          },
+          {
+            "icone": "stethoscope",
+            "titre": "Le médecin consulte",
+            "texte": "Constantes, historique, diagnostic, ordonnance et analyses sont sur le même écran."
+          },
+          {
+            "icone": "flask-conical",
+            "titre": "Le laboratoire répond",
+            "texte": "Le résultat est transmis au médecin, avec les valeurs hors normes signalées."
+          }
+        ]
+      },
+      "benefices": [
+        {
+          "icone": "file-text",
+          "titre": "Des fiches pour chaque spécialité",
+          "texte": "Pédiatrie, maternité, chirurgie, dentaire, cardiologie : chaque clinique a ses propres fiches."
+        },
+        {
+          "icone": "triangle-alert",
+          "titre": "Un rappel des allergies",
+          "texte": "Un avertissement s'affiche si le médicament prescrit correspond à une allergie notée. Le médecin garde la décision."
+        },
+        {
+          "icone": "lock",
+          "titre": "Des accès séparés",
+          "texte": "Chaque personne a son compte. Un médecin voit seulement ses patients, et les actions importantes sont notées."
+        },
+        {
+          "icone": "monitor",
+          "titre": "Une salle d'attente discrète",
+          "texte": "L'écran affiche les numéros appelés, jamais les noms des patients."
+        },
+        {
+          "icone": "calendar-check",
+          "titre": "Des rendez-vous organisés",
+          "texte": "L'agenda signale une heure déjà prise et garde la trace des rendez-vous manqués."
+        },
+        {
+          "icone": "hard-drive-download",
+          "titre": "Des dossiers sauvegardés",
+          "texte": "Une copie se fait automatiquement chaque jour sur le PC de la clinique."
         }
       ]
     }

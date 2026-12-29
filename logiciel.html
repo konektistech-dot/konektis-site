@@ -8,25 +8,26 @@
 <meta name="theme-color" content="#0c0a0a">
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="logiciel">
 <a class="skip" href="#contenu">Aller au contenu</a>
   <nav class="capsule" aria-label="Menu principal">
-    <a class="marque" href="index.html" aria-label="Konektis, accueil"><img src="images/symbole.webp" alt="" width="40" height="37"></a>
-    <a href="index.html#accueil" data-nav="accueil"><svg class="ic" aria-hidden="true"><use href="icones.svg#house"/></svg><span>Accueil</span></a>
-    <a href="index.html#histoire" data-nav="histoire"><svg class="ic" aria-hidden="true"><use href="icones.svg#book-open"/></svg><span>Histoire</span></a>
-    <a href="index.html#logiciels" data-nav="logiciels"><svg class="ic" aria-hidden="true"><use href="icones.svg#app-window"/></svg><span>Logiciels</span></a>
-    <a href="#avis" data-nav="avis"><svg class="ic" aria-hidden="true"><use href="icones.svg#star"/></svg><span>Avis</span></a>
-    <a href="index.html#contribuer" class="large" data-nav="contribuer"><svg class="ic" aria-hidden="true"><use href="icones.svg#hand-heart"/></svg><span>Contribuer</span></a>
-    <a href="index.html#contact" data-nav="contact"><svg class="ic" aria-hidden="true"><use href="icones.svg#message-circle"/></svg><span>Contact</span></a>
+    <a class="marque" href="index.html" aria-label="Konektis, accueil"><img src="images/symbole.webp?v=2" alt="" width="40" height="35"></a>
+    <a href="index.html#accueil" data-nav="accueil"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#house"/></svg><span>Accueil</span></a>
+    <a href="index.html#histoire" data-nav="histoire"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#book-open"/></svg><span>Histoire</span></a>
+    <a href="index.html#logiciels" data-nav="logiciels"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#app-window"/></svg><span>Logiciels</span></a>
+    <a href="#avis" data-nav="avis"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#star"/></svg><span>Avis</span></a>
+    <a href="index.html#contribuer" class="large" data-nav="contribuer"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#hand-heart"/></svg><span>Contribuer</span></a>
+    <a href="index.html#contact" data-nav="contact"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#message-circle"/></svg><span>Contact</span></a>
   </nav>
 <main id="contenu">
   <section class="hero-produit" id="accueil">
-    <svg class="vague" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4a3d"/><stop offset=".55" stop-color="#d21414"/><stop offset="1" stop-color="#5a0000"/></linearGradient></defs><path class="v1" d="M330 0C250 130 120 180 130 350s190 190 130 350C230 790 170 840 190 900H800V0z"/><path class="v2" fill="url(#g1)" d="M470 0C400 120 230 190 250 360s180 180 130 330c-30 90-90 140-70 210H800V0z"/></svg>
+    <svg class="vague" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop class="s1"/><stop class="s2" offset=".55"/><stop class="s3" offset="1"/></linearGradient></defs><path class="v1" d="M330 0C250 130 120 180 130 350s190 190 130 350C230 790 170 840 190 900H800V0z"/><path class="v2" fill="url(#g1)" d="M470 0C400 120 230 190 250 360s180 180 130 330c-30 90-90 140-70 210H800V0z"/></svg>
     <div class="p-texte">
       <span class="p-icone" id="p-icone"></span>
+      <p class="statut" id="p-statut" hidden>En production, démonstration disponible</p>
       <h1 id="p-nom">Logiciel Konektis</h1>
       <p class="p-accroche" id="p-accroche"></p>
       <p id="p-description"></p>
@@ -36,12 +37,14 @@
     <div class="p-visuel" id="p-visuel"></div>
   </section>
   <section class="usage"><h2>À quoi il sert</h2><p id="p-usage"></p></section>
+  <section id="parcours" hidden><h2 id="p-parcours">Comment il fonctionne</h2><ol class="parcours" id="p-etapes"></ol></section>
   <section><h2>Ce que vous y gagnez</h2><div class="benefices" id="p-benefices"></div></section>
   <section id="ecrans"><h2>Voyez le logiciel en action</h2><div class="visite"><div class="onglets" role="tablist" aria-label="Écrans du logiciel" id="p-onglets"></div><figure id="p-ecran" role="tabpanel" tabindex="0"><img src="images/caisse.webp" alt="" width="1600" height="1000"><figcaption></figcaption></figure></div></section>
   <section id="installer"><h2>Prêt en trois étapes</h2>
-    <ol class="etapes"><li><svg class="ic" aria-hidden="true"><use href="icones.svg#download"/></svg><h3>Installez</h3><p>Téléchargez le fichier et ouvrez-le sur votre PC. Les droits administrateur ne sont pas nécessaires.</p></li><li><svg class="ic" aria-hidden="true"><use href="icones.svg#monitor"/></svg><h3>Essayez 15 jours</h3><p>Des exemples sont déjà là pour vous exercer. Remplacez-les ensuite par vos propres articles.</p></li><li><svg class="ic" aria-hidden="true"><use href="icones.svg#key-round"/></svg><h3>Activez</h3><p>Envoyez-nous le code affiché par le logiciel. Vous recevez votre clé par WhatsApp.</p></li></ol>
+    <ol class="etapes"><li><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#download"/></svg><h3>Installez</h3><p>Téléchargez le fichier et ouvrez-le sur votre PC. Les droits administrateur ne sont pas nécessaires.</p></li><li><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#monitor"/></svg><h3>Essayez 15 jours</h3><p>Des exemples sont déjà là pour vous exercer. Remplacez-les ensuite par vos propres articles.</p></li><li><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#key-round"/></svg><h3>Activez</h3><p>Envoyez-nous le code affiché par le logiciel. Vous recevez votre clé par WhatsApp.</p></li></ol>
     <div class="versions-zone"><h3>Versions</h3><ol class="versions" id="p-versions"></ol></div>
   </section>
+  <section id="reserver" hidden><div class="reserver"><h2>Voyez-le avant tout le monde</h2><p id="p-reserver"></p><div class="actions" id="p-reserver-actions"></div></div></section>
   <section id="avis"><h2>Leur avis sur ce logiciel</h2><div class="avis-zone"><div id="avis-liste"></div>
       <form class="avis-form" id="avis-form">
         <h3>Donnez votre avis</h3>
@@ -53,8 +56,9 @@
         <fieldset class="etoiles"><legend>Votre note</legend>
           <div><input type="radio" name="note" id="n5" value="5" required><label for="n5"><span class="cache">5 sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg></label><input type="radio" name="note" id="n4" value="4" required><label for="n4"><span class="cache">4 sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg></label><input type="radio" name="note" id="n3" value="3" required><label for="n3"><span class="cache">3 sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg></label><input type="radio" name="note" id="n2" value="2" required><label for="n2"><span class="cache">2 sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg></label><input type="radio" name="note" id="n1" value="1" required><label for="n1"><span class="cache">1 sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg></label></div></fieldset>
         <label>Votre avis <textarea name="texte" rows="4" required maxlength="600" placeholder="Ce qui vous aide, ce qu'on peut améliorer…"></textarea></label>
+        <div hidden><label>Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
         <label class="case"><input type="checkbox" required> J'accepte que Konektis publie mon nom et mon avis sur ce site.</label>
-        <button type="submit" class="btn"><svg class="ic" aria-hidden="true"><use href="icones.svg#message-circle"/></svg> Envoyer par WhatsApp</button>
+        <button type="submit" class="btn"><svg class="ic" aria-hidden="true"><use href="icones.svg?v=5#message-circle"/></svg> Envoyer par WhatsApp</button>
         <p class="note">WhatsApp s'ouvre avec votre avis déjà écrit. Nous le publions après l'avoir lu.</p>
       </form>
   </div></section>
@@ -63,6 +67,6 @@
   <p><strong>Konektis</strong> Technologie &amp; Connectivité</p>
   <a href="#accueil">Haut de page</a>
 </footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

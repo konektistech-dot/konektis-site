@@ -13,3 +13,5 @@ Site statique publié avec GitHub Pages : https://konektistech-dot.github.io/kon
 
 - `icones.svg` : icônes [Lucide](https://lucide.dev) (licence ISC).
 - Ne jamais mettre ici le générateur de licences, les sources ou des données de clients.
+- `avisUrl` dans `logiciels.json` : adresse de l'application Google Apps Script qui enregistre les avis dans une feuille Google. Vide : le formulaire passe par WhatsApp.
+- `"statut": "production"` : logiciel pas encore livré. Sa page propose une démonstration et une précommande, sans téléchargement ni avis. Pour le publier : retirer cette ligne et ajouter `versions` avec le lien du fichier.
