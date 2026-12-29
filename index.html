@@ -3,42 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Konektis Technologie & Connectivité : logiciels et mises à jour</title>
-<meta name="description" content="Téléchargez les logiciels Konektis et leurs dernières mises à jour.">
-<meta name="theme-color" content="#231942">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23231942'/%3E%3Cpath d='M10 7v18M10 16h5l7-8M15 16l7 8' fill='none' stroke='%23ff7a4d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Konektis Technologie &amp; Connectivité : création de logiciels</title>
+<meta name="description" content="Konektis crée des logiciels pour les particuliers, les commerces, les écoles et les entreprises.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="icone.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#logiciels">Aller aux logiciels</a>
-<div class="head" id="accueil">
-  <header>
-    <a class="name" href="#accueil">Konektis</a>
-    <nav aria-label="Menu principal">
-      <a href="#logiciels">Logiciels</a>
-      <a href="#contact" data-contact hidden>Contact</a>
-    </nav>
-  </header>
-  <div class="hero">
-    <h1>Vos logiciels Konektis, toujours à jour</h1>
-    <p>Technologie & Connectivité. Téléchargez ici la dernière version de vos logiciels et consultez les nouveautés.</p>
-    <a class="btn" href="#logiciels">Voir les logiciels</a>
-  </div>
-</div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="accueil">
+  <a class="logo" href="#accueil"><img src="logo.png" width="337" height="120" alt="Konektis Technologie &amp; Connectivité"></a>
+  <nav aria-label="Menu principal">
+    <a href="#activite">Activité</a>
+    <a href="#logiciels">Logiciels</a>
+    <a href="#contribuer">Contribuer</a>
+    <a href="#contact" data-contact hidden>Contact</a>
+  </nav>
+</header>
 
-<main>
+<main id="contenu">
+  <div class="hero">
+    <h1><span>Connectivité</span> <span>sans limite</span></h1>
+    <div class="intro">
+      <p>Konektis crée des logiciels pour les particuliers, les commerces, les écoles et les entreprises.</p>
+      <div class="actions">
+        <a class="btn" href="#logiciels">Voir nos logiciels</a>
+        <a href="#contribuer">Contribuer à Konektis</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="split" id="activite">
+    <h2>Ce que nous faisons</h2>
+    <div class="texte">
+      <p class="fort">Nous créons des logiciels qui font avancer vos projets.</p>
+      <p>Gérer une boutique, organiser une école, faire tourner une entreprise ou simplifier une tâche à la maison : nous partons de votre besoin pour créer un outil clair et direct.</p>
+      <p>Trois valeurs guident notre travail : la connectivité, l'innovation et l'intégrité.</p>
+    </div>
+  </section>
+
   <section id="logiciels">
     <h2>Logiciels et mises à jour</h2>
     <div id="liste" aria-live="polite"><p class="empty">Chargement…</p></div>
     <noscript><p>Activez JavaScript pour afficher la liste des logiciels.</p></noscript>
   </section>
-  <section id="contact" data-contact hidden>
+
+  <section class="contribuer" id="contribuer">
+    <h2>Contribuez à Konektis</h2>
+    <p class="fort">Notre société avance avec celles et ceux qui veulent y participer. Choisissez votre façon de nous rejoindre.</p>
+    <div class="voies">
+      <div>
+        <h3>Travailler avec nous</h3>
+        <p>Développeurs, techniciens, stagiaires et vendeurs : présentez-nous votre parcours.</p>
+        <a data-message="Bonjour, je souhaite travailler avec Konektis. Mon nom et mon métier : " hidden>Proposer ma candidature</a>
+      </div>
+      <div>
+        <h3>Devenir partenaire</h3>
+        <p>Revendeurs et entreprises : parlons de ce que nous pouvons faire ensemble.</p>
+        <a data-message="Bonjour, je souhaite devenir partenaire de Konektis. Mon nom et mon entreprise : " hidden>Proposer un partenariat</a>
+      </div>
+      <div>
+        <h3>Aider autrement</h3>
+        <p>Testez nos logiciels et partagez vos idées pour les améliorer.</p>
+        <a data-message="Bonjour, je souhaite aider Konektis (tests ou idées). Mon nom : " hidden>Partager une idée</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="contact" data-contact hidden>
     <h2>Contact</h2>
     <dl id="coordonnees"></dl>
   </section>
 </main>
 
-<footer><p>Konektis Technologie & Connectivité</p><a href="#accueil">Haut de page</a></footer>
+<footer><p>Konektis Technologie &amp; Connectivité</p><a href="#accueil">Haut de page</a></footer>
 <script src="script.js"></script>
 </body>
 </html>

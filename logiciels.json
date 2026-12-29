@@ -1,4 +1,35 @@
 {
-  "contact": { "telephone": "", "whatsapp": "", "email": "", "adresse": "" },
-  "logiciels": []
+  "contact": {
+    "telephone": "+509 5810-1641",
+    "whatsapp": "+509 5810-1641",
+    "email": "konektis.tech@gmail.com",
+    "adresse": ""
+  },
+  "logiciels": [
+    {
+      "nom": "Gestion de Caisse Pro",
+      "description": "Le logiciel de caisse tout-en-un pour les commerces et les points de vente. Il fonctionne sans internet.",
+      "systeme": "PC Windows 10 ou 11 (64 bits)",
+      "fonctions": [
+        "Caisse et vente rapide",
+        "Impression thermique et Letter",
+        "Crédits et balances clients",
+        "Stock",
+        "Achats et dépenses",
+        "Rapports et import Excel"
+      ],
+      "versions": [
+        {
+          "numero": "1.3.0",
+          "date": "2026-12-29",
+          "lien": "https://github.com/konektistech-dot/konektis-site/releases/download/v1.3.0/Installer-Gestion-Caisse-POS-1.3.0.exe",
+          "nouveautes": [
+            "Essai gratuit de 15 jours",
+            "Activation par clé, sans internet"
+          ]
+        }
+      ],
+      "licence": "Essai gratuit de 15 jours, puis licence payante. Une clé par poste."
+    }
+  ]
 }
