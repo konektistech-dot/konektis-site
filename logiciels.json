@@ -1,35 +1,38 @@
 {
-  "contact": {
-    "telephone": "+509 5810-1641",
-    "whatsapp": "+509 5810-1641",
-    "email": "konektis.tech@gmail.com",
-    "adresse": ""
-  },
+  "contact": { "telephone": "+509 5810-1641", "whatsapp": "+509 5810-1641", "email": "konektis.tech@gmail.com", "adresse": "" },
   "logiciels": [
     {
+      "id": "gestion-de-caisse-pro",
       "nom": "Gestion de Caisse Pro",
-      "description": "Le logiciel de caisse tout-en-un pour les commerces et les points de vente. Il fonctionne sans internet.",
+      "icone": "shopping-cart",
+      "accroche": "Vendez, encaissez et sachez où va votre argent.",
+      "description": "Un logiciel de caisse pour les boutiques et les points de vente. Ventes, stock, crédits clients et dépenses sont réunis au même endroit, même sans internet.",
       "systeme": "PC Windows 10 ou 11 (64 bits)",
-      "fonctions": [
-        "Caisse et vente rapide",
-        "Impression thermique et Letter",
-        "Crédits et balances clients",
-        "Stock",
-        "Achats et dépenses",
-        "Rapports et import Excel"
+      "licence": "Essai gratuit de 15 jours, puis licence payante. Une clé par poste.",
+      "usage": "Il remplace le cahier, la calculatrice et les papiers volants. Vous touchez un article, vous encaissez, le ticket s'imprime. Le stock, les crédits et les rapports se mettent à jour tout seuls.",
+      "benefices": [
+        { "icone": "wifi-off", "titre": "Vendez même sans internet", "texte": "Le logiciel est installé sur votre PC. Une coupure de réseau n'arrête pas la caisse." },
+        { "icone": "wallet", "titre": "Retrouvez chaque crédit", "texte": "Vous voyez qui doit combien et depuis quand. Un rappel part par WhatsApp en quelques secondes." },
+        { "icone": "package", "titre": "Évitez les ruptures", "texte": "Chaque vente retire l'article du stock. Une alerte vous prévient quand il faut racheter." },
+        { "icone": "chart-column", "titre": "Connaissez votre vrai bénéfice", "texte": "Les rapports enlèvent le coût des articles et les dépenses. Vous voyez ce que vous gagnez vraiment." },
+        { "icone": "users", "titre": "Confiez la caisse sereinement", "texte": "Chaque employé a son compte et son code. Le caissier vend, vous gardez les réglages et les annulations." },
+        { "icone": "hard-drive-download", "titre": "Gardez vos données à l'abri", "texte": "Une copie se fait automatiquement toutes les 5 minutes sur votre PC, puis à la fermeture." }
+      ],
+      "captures": [
+        { "image": "images/caisse.webp", "titre": "La caisse", "texte": "Touchez les articles ou scannez leur code. Le total, la remise et la monnaie à rendre se calculent seuls." },
+        { "image": "images/rapports.webp", "titre": "Les rapports", "texte": "Ventes, marges, dépenses et bénéfice du mois, avec les produits qui se vendent le mieux." },
+        { "image": "images/credits.webp", "titre": "Les crédits", "texte": "La liste des clients qui vous doivent de l'argent, avec le détail et les versements." },
+        { "image": "images/stock.webp", "titre": "Le stock", "texte": "Les quantités, la valeur de la marchandise et les articles bientôt épuisés." },
+        { "image": "images/depenses.webp", "titre": "Les dépenses", "texte": "Loyer, électricité, carburant, transport : tout ce qui sort est noté et classé." }
       ],
       "versions": [
         {
           "numero": "1.3.0",
           "date": "2026-12-29",
           "lien": "https://github.com/konektistech-dot/konektis-site/releases/download/v1.3.0/Installer-Gestion-Caisse-POS-1.3.0.exe",
-          "nouveautes": [
-            "Essai gratuit de 15 jours",
-            "Activation par clé, sans internet"
-          ]
+          "nouveautes": ["Essai gratuit de 15 jours", "Activation par clé, sans internet"]
         }
-      ],
-      "licence": "Essai gratuit de 15 jours, puis licence payante. Une clé par poste."
+      ]
     }
   ]
 }
