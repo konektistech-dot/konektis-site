@@ -79,10 +79,145 @@
         {
           "numero": "1.3.0",
           "date": "2026-12-29",
-          "lien": "https://github.com/konektistech-dot/konektis-site/releases/download/v1.3.0/Installer-Gestion-Caisse-POS-1.3.0.exe",
           "nouveautes": [
             "Essai gratuit de 15 jours",
             "Activation par clé, sans internet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinique-lan",
+      "nom": "Clinique LAN",
+      "icone": "stethoscope",
+      "visuel": "reseau",
+      "accroche": "Toute la clinique autour du même dossier.",
+      "description": "L'accueil, les médecins, le laboratoire, la salle d'opération et la caisse travaillent ensemble. Chaque patient est suivi de son arrivée à ses résultats.",
+      "systeme": "Un PC Windows 10 ou 11 (64 bits) pour le serveur, un navigateur sur les autres postes. Internet n'est pas nécessaire",
+      "usage": "Il remplace les fiches papier qui passent d'un bureau à l'autre. Chaque poste voit ce qui le concerne, au bon moment, et le dossier du patient reste au même endroit.",
+      "parcours": {
+        "titre": "Le parcours d'un patient",
+        "etapes": [
+          {
+            "icone": "clipboard-list",
+            "titre": "L'accueil l'enregistre",
+            "texte": "Son dossier est retrouvé ou créé, puis il est orienté vers le bon médecin."
+          },
+          {
+            "icone": "ticket",
+            "titre": "La caisse encaisse",
+            "texte": "Après le paiement, il reçoit son numéro de passage. Une urgence n'attend pas la caisse."
+          },
+          {
+            "icone": "stethoscope",
+            "titre": "Le médecin consulte",
+            "texte": "Constantes, historique, diagnostic, ordonnance et analyses sont sur le même écran."
+          },
+          {
+            "icone": "flask-conical",
+            "titre": "Le laboratoire répond",
+            "texte": "Le résultat est transmis au médecin, avec les valeurs hors normes signalées."
+          }
+        ]
+      },
+      "benefices": [
+        {
+          "icone": "file-text",
+          "titre": "Des fiches pour chaque spécialité",
+          "texte": "Pédiatrie, maternité, chirurgie, dentaire, cardiologie : chaque clinique a ses propres fiches."
+        },
+        {
+          "icone": "triangle-alert",
+          "titre": "Un rappel des allergies",
+          "texte": "Un avertissement s'affiche si le médicament prescrit correspond à une allergie notée. Le médecin garde la décision."
+        },
+        {
+          "icone": "lock",
+          "titre": "Des accès séparés",
+          "texte": "Chaque personne a son compte. Un médecin voit seulement ses patients, et les actions importantes sont notées."
+        },
+        {
+          "icone": "monitor",
+          "titre": "Une salle d'attente discrète",
+          "texte": "L'écran affiche les numéros appelés, jamais les noms des patients."
+        },
+        {
+          "icone": "clipboard-list",
+          "titre": "Un rapport opératoire complet",
+          "texte": "Programmez les opérations, notez les heures en un clic, puis imprimez le rapport. Une fois terminé, il est verrouillé."
+        },
+        {
+          "icone": "phone",
+          "titre": "Un suivi sur votre téléphone",
+          "texte": "Un rapport part chaque jour vers votre téléphone quand le serveur a internet. Aucun nom de patient n'est envoyé."
+        },
+        {
+          "icone": "calendar-check",
+          "titre": "Des rendez-vous organisés",
+          "texte": "L'agenda signale une heure déjà prise et garde la trace des rendez-vous manqués."
+        },
+        {
+          "icone": "hard-drive-download",
+          "titre": "Des dossiers sauvegardés",
+          "texte": "Une copie se fait automatiquement chaque jour sur le PC de la clinique."
+        }
+      ],
+      "licence": "Essai gratuit de 15 jours, puis licence payante. Une seule clé pour toute la clinique.",
+      "captures": [
+        {
+          "image": "images/clinique-medecin.webp",
+          "titre": "Le médecin",
+          "texte": "Constantes, diagnostic, ordonnance, analyses et historique du patient sur le même écran.",
+          "largeur": 1600,
+          "hauteur": 1000
+        },
+        {
+          "image": "images/clinique-accueil.webp",
+          "titre": "L'accueil",
+          "texte": "Les patients du jour, leur médecin et l'étape où ils se trouvent.",
+          "largeur": 1600,
+          "hauteur": 800
+        },
+        {
+          "image": "images/clinique-bloc.webp",
+          "titre": "La salle d'opération",
+          "texte": "Le rapport opératoire, avec les heures, l'équipe et l'allergie du patient bien visible.",
+          "largeur": 1600,
+          "hauteur": 1000
+        },
+        {
+          "image": "images/clinique-rapport.webp",
+          "titre": "Le rapport",
+          "texte": "L'argent encaissé, ce qui reste à payer et le détail par service.",
+          "largeur": 1600,
+          "hauteur": 900
+        }
+      ],
+      "etapes": [
+        {
+          "icone": "download",
+          "titre": "Installez le serveur",
+          "texte": "Téléchargez le fichier sur le PC qui restera allumé et faites « Extraire tout ». Ouvrez l'installateur : Windows demande l'accord de l'administrateur."
+        },
+        {
+          "icone": "monitor",
+          "titre": "Essayez 15 jours",
+          "texte": "Des patients fictifs sont là pour vous exercer. Les autres postes ouvrent l'adresse affichée dans Chrome ou Edge."
+        },
+        {
+          "icone": "key-round",
+          "titre": "Activez",
+          "texte": "Envoyez-nous le code affiché dans les réglages. Vous recevez une seule clé pour toute la clinique."
+        }
+      ],
+      "versions": [
+        {
+          "numero": "1.7.0",
+          "date": "2026-12-31",
+          "nouveautes": [
+            "Salle d'opération et rapport opératoire",
+            "Suivi sur téléphone avec un rapport chaque jour",
+            "Essai gratuit de 15 jours et activation par clé"
           ]
         }
       ]
@@ -179,74 +314,6 @@
           "image": "images/resto-stock.webp",
           "titre": "Le stock",
           "texte": "Les quantités qui restent en cuisine, avec un seuil d'alerte pour chaque ingrédient."
-        }
-      ]
-    },
-    {
-      "id": "clinique-lan",
-      "nom": "Clinique LAN",
-      "icone": "stethoscope",
-      "statut": "production",
-      "visuel": "reseau",
-      "accroche": "Toute la clinique autour du même dossier.",
-      "description": "L'accueil, les médecins, le laboratoire et la caisse travaillent ensemble. Chaque patient est suivi de son arrivée à ses résultats.",
-      "systeme": "Un PC Windows pour le serveur, un navigateur sur les autres postes, sans internet",
-      "usage": "Il remplace les fiches papier qui passent d'un bureau à l'autre. Chaque poste voit ce qui le concerne, au bon moment, et le dossier du patient reste au même endroit.",
-      "parcours": {
-        "titre": "Le parcours d'un patient",
-        "etapes": [
-          {
-            "icone": "clipboard-list",
-            "titre": "L'accueil l'enregistre",
-            "texte": "Son dossier est retrouvé ou créé, puis il est orienté vers le bon médecin."
-          },
-          {
-            "icone": "ticket",
-            "titre": "La caisse encaisse",
-            "texte": "Après le paiement, il reçoit son numéro de passage. Une urgence n'attend pas la caisse."
-          },
-          {
-            "icone": "stethoscope",
-            "titre": "Le médecin consulte",
-            "texte": "Constantes, historique, diagnostic, ordonnance et analyses sont sur le même écran."
-          },
-          {
-            "icone": "flask-conical",
-            "titre": "Le laboratoire répond",
-            "texte": "Le résultat est transmis au médecin, avec les valeurs hors normes signalées."
-          }
-        ]
-      },
-      "benefices": [
-        {
-          "icone": "file-text",
-          "titre": "Des fiches pour chaque spécialité",
-          "texte": "Pédiatrie, maternité, chirurgie, dentaire, cardiologie : chaque clinique a ses propres fiches."
-        },
-        {
-          "icone": "triangle-alert",
-          "titre": "Un rappel des allergies",
-          "texte": "Un avertissement s'affiche si le médicament prescrit correspond à une allergie notée. Le médecin garde la décision."
-        },
-        {
-          "icone": "lock",
-          "titre": "Des accès séparés",
-          "texte": "Chaque personne a son compte. Un médecin voit seulement ses patients, et les actions importantes sont notées."
-        },
-        {
-          "icone": "monitor",
-          "titre": "Une salle d'attente discrète",
-          "texte": "L'écran affiche les numéros appelés, jamais les noms des patients."
-        },
-        {
-          "icone": "calendar-check",
-          "titre": "Des rendez-vous organisés",
-          "texte": "L'agenda signale une heure déjà prise et garde la trace des rendez-vous manqués."
-        },
-        {
-          "icone": "hard-drive-download",
-          "titre": "Des dossiers sauvegardés",
-          "texte": "Une copie se fait automatiquement chaque jour sur le PC de la clinique."
         }
       ]
     }

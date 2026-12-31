@@ -13,6 +13,8 @@ Site statique publié avec GitHub Pages : https://konektistech-dot.github.io/kon
 
 - `icones.svg` : icônes [Lucide](https://lucide.dev) (licence ISC).
 - Ne jamais mettre ici le générateur de licences, les sources ou des données de clients.
-- `avisUrl` dans `logiciels.json` : adresse de l'application Google Apps Script qui enregistre les avis dans une feuille Google. Vide : le formulaire passe par WhatsApp.
-- `"statut": "production"` : logiciel pas encore livré. Sa page propose une démonstration et une précommande, sans téléchargement ni avis. Pour le publier : retirer cette ligne et ajouter `versions` avec le lien du fichier.
-- `partenaires` dans `logiciels.json` : logos de la page `partenaires.html` et de l'accueil. Seulement des partenaires réels, avec leur accord. Champ facultatif `texte` : ce qui a été réalisé ensemble.
+- `gestion.html` : panneau de contrôle (visites, numéros, images, fichiers, avis). Il est protégé par un mot de passe vérifié par le script Google, jamais écrit ici.
+- `avisUrl` dans `logiciels.json` : adresse du script Google (Apps Script) qui reçoit les avis, les visites et les numéros, et qui donne le contenu changé dans le panneau.
+- Contenu changé dans le panneau : il remplace celui de `logiciels.json` (écrans, partenaires, version, statut). Ne mettez jamais le lien d'un fichier à télécharger dans `logiciels.json` : il est public.
+- `"statut": "production"` : logiciel sur demande, sans téléchargement ni avis. Peut se changer dans le panneau.
+- `partenaires` : logos d'origine. Seulement des partenaires réels, avec leur accord.

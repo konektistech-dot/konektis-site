@@ -1,0 +1,1 @@
+{ "name": "Panneau Konektis", "short_name": "Konektis", "start_url": "gestion.html", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#bd0d0d", "lang": "fr", "icons": [{ "src": "icone.png", "sizes": "any", "type": "image/png" }] }

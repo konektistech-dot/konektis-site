@@ -8,7 +8,7 @@ function el(tag, props = {}, ...enfants) {
 }
 function icone(nom) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', 'icones.svg?v=7#' + nom); s.append(u);
+  s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', 'icones.svg?v=8#' + nom); s.append(u);
   return s;
 }
 const dateFr = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { dateStyle: 'long' });
@@ -20,10 +20,91 @@ function lienMessage(c, texte) {
   return `mailto:${c.email}?subject=Konektis&body=${encodeURIComponent(texte)}`;
 }
 
+/* ---- Mémoire du navigateur, images et visites ---- */
+const memo = { lire(k) { try { return localStorage.getItem('konektis-' + k); } catch { return null; } }, garder(k, v) { try { localStorage.setItem('konektis-' + k, v); } catch { /* navigation privée */ } } };
+const LIEU = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'America/Port-au-Prince' ? 'Haïti' : 'Ailleurs'; } catch { return 'Ailleurs'; } })();
+const MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const envoyer = (url, o) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then((r) => r.json()); // text/plain : accepté par Google sans vérification préalable
+// Une image ajoutée dans le panneau vient de Google Drive : deux adresses possibles, puis une copie par le script
+let avisUrl = '';
+function photo(n, src, alt, largeur, hauteur) {
+  n.alt = alt; if (largeur) { n.width = largeur; n.height = hauteur; }
+  const id = /^drive:([\w-]+)$/.exec(src), suite = id ? [`https://lh3.googleusercontent.com/d/${id[1]}=w1600`, `https://drive.google.com/thumbnail?id=${id[1]}&sz=w1600`] : [src];
+  let secours = !!id;
+  n.onerror = () => {
+    if (suite.length) n.src = suite.shift();
+    else if (secours) { secours = false; fetch(`${avisUrl}?image=${id[1]}`).then((r) => r.json()).then((r) => { if (r.ok) n.src = r.donnees; }).catch(() => {}); }
+  };
+  n.src = suite.shift(); return n;
+}
+// Compte les visites, sans cookie et sans identifier la personne. Vos propres visites ne comptent pas.
+function compter(page) {
+  if (!avisUrl || memo.lire('gestion') || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+  const de = new URLSearchParams(location.search).get('de') || '', ref = document.referrer; let origine = 'Direct';
+  try { origine = sessionStorage.getItem('konektis-origine') || ''; } catch { /* navigation privée */ }
+  if (!origine) {
+    const q = `${de} ${ref && !ref.startsWith(location.origin) ? ref : ''} ${/[?&]fbclid=/.test(location.search) ? 'facebook' : ''}`.toLowerCase();
+    origine = /facebook|fb\./.test(q) ? 'Facebook' : /whatsapp|wa\.me/.test(q) ? 'WhatsApp' : /instagram/.test(q) ? 'Instagram' : /google\./.test(q) ? 'Google' : /http/.test(q) ? 'Autre site' : 'Direct';
+    try { sessionStorage.setItem('konektis-origine', origine); } catch { /* navigation privée */ }
+  }
+  const jour = new Date().toDateString(), nouveau = memo.lire('vu') !== jour; memo.garder('vu', jour);
+  const corps = JSON.stringify({ action: 'visite', page, origine, appareil: MOBILE ? 'Téléphone' : 'Ordinateur', lieu: LIEU, nouveau });
+  if (!(navigator.sendBeacon && navigator.sendBeacon(avisUrl, new Blob([corps], { type: 'text/plain' })))) fetch(avisUrl, { method: 'POST', mode: 'no-cors', body: corps }).catch(() => {});
+}
+
+/* ---- Contenu changé dans le panneau (gestion.html) ---- */
+function avecContenu(base, contenu) {
+  const d = structuredClone(base);
+  d.partenaires = contenu.partenaires || (d.partenaires || []).map((p) => ({ image: p.logo, titre: p.nom, type: p.type, texte: p.texte, largeur: p.largeur, hauteur: p.hauteur }));
+  d.galerie = contenu.galerie || [];
+  d.logiciels.forEach((a) => {
+    if (contenu['captures:' + a.id]) a.captures = contenu['captures:' + a.id];
+    const f = contenu['fichier:' + a.id]; if (!f) return;
+    if (f.statut === 'production') { a.statut = 'production'; return; }
+    delete a.statut; a.versions = [{ numero: f.numero, date: f.date, nouveautes: f.nouveautes }, ...(a.versions || []).filter((v) => v.numero !== f.numero)];
+  });
+  return d;
+}
+
+/* ---- Téléchargement : le lien arrive après le numéro de téléphone ---- */
+function telecharger(app, c) {
+  const v = app.versions[0], d = el('dialog', { className: 'fenetre' }); d.setAttribute('aria-labelledby', 'f-titre');
+  const champ = (props) => el('input', props), info = el('p', { className: 'note' }); info.setAttribute('role', 'status');
+  const tel = champ({ type: 'tel', name: 'telephone', required: true, autocomplete: 'tel', maxLength: 25, placeholder: '3710 2201', value: memo.lire('telephone') || '' });
+  const nom = champ({ type: 'text', name: 'nom', maxLength: 60, autocomplete: 'name', placeholder: 'Facultatif', value: memo.lire('nom') || '' }), piege = champ({ type: 'text', name: 'site', tabIndex: -1, autocomplete: 'off' });
+  const b = el('button', { type: 'submit', className: 'btn' }, icone('download'), 'Télécharger');
+  const f = el('form', { className: 'avis-form' }, el('h2', { id: 'f-titre', textContent: `Télécharger ${app.nom}` }),
+    el('p', { textContent: 'Inscrivez votre numéro WhatsApp ou de téléphone pour recevoir le fichier.' }),
+    el('label', {}, 'Votre numéro ', tel, el('small', { textContent: 'Hors d\'Haïti, commencez par + et le code du pays.' })), el('label', {}, 'Votre nom ', nom), el('div', { hidden: true }, piege), b, info,
+    el('p', { className: 'note', textContent: 'Konektis garde votre numéro pour vous aider et vous parler de ses logiciels. Il n\'est jamais publié.' }));
+  const x = el('button', { type: 'button', className: 'fermer', ariaLabel: 'Fermer', onclick: () => d.close() }, icone('x'));
+  tel.oninput = () => { tel.removeAttribute('aria-invalid'); info.textContent = ''; };
+  f.onsubmit = async (e) => {
+    e.preventDefault(); const t = tel.value.trim(), wa = lienMessage(c, `Bonjour, je souhaite télécharger ${app.nom}. Mon numéro : ${t}. Mon nom : ${nom.value.trim()}`);
+    const secours = () => info.replaceChildren('Le téléchargement n\'est pas disponible pour le moment. Réessayez, ou ', el('a', { href: wa, target: '_blank', rel: 'noopener', textContent: 'demandez le fichier par WhatsApp' }), '.');
+    b.disabled = true; info.textContent = 'Un instant…';
+    try {
+      if (!c.avisUrl) throw new Error();
+      const r = await envoyer(c.avisUrl, { action: 'telecharger', telephone: t, nom: nom.value, logiciel: app.id, titre: app.nom, version: v.numero, lieu: LIEU, site: piege.value });
+      if (r.erreur === 'numero') { tel.setAttribute('aria-invalid', 'true'); tel.focus(); info.textContent = 'Vérifiez ce numéro : 8 chiffres pour Haïti, ou + et le code du pays.'; return; }
+      if (!r.ok) throw new Error(r.erreur);
+      memo.garder('telephone', t); memo.garder('nom', nom.value.trim());
+      const pret = /^https:\/\//.test(r.lien || '');
+      f.replaceChildren(el('h2', { id: 'f-titre', tabIndex: -1, textContent: pret ? 'Merci, le téléchargement commence' : 'Merci, votre numéro est enregistré' }),
+        el('p', {}, ...(pret ? ['Rien ne se passe ? ', el('a', { href: r.lien, textContent: 'Télécharger le fichier' }), '.'] : ['Nous vous envoyons le fichier par WhatsApp ou par téléphone.'])),
+        MOBILE && pret && el('p', { textContent: 'Ce logiciel s\'installe sur un PC Windows. Sur votre téléphone, vous ne pourrez pas l\'ouvrir : revenez sur cette page depuis le PC.' }),
+        el('p', {}, 'Besoin d\'aide ? ', el('a', { href: lienMessage(c, `Bonjour, j'ai téléchargé ${app.nom} et j'ai besoin d'aide.`), target: '_blank', rel: 'noopener', textContent: 'Écrivez-nous sur WhatsApp' }), '.'));
+      f.querySelector('h2').focus(); if (pret) location.href = r.lien;
+    } catch { secours(); } finally { b.disabled = false; }
+  };
+  d.append(x, f); d.onclick = (e) => { if (e.target === d) d.close(); }; d.onclose = () => d.remove();
+  document.body.append(d); d.showModal(); tel.focus();
+}
+
 /* ---- Apparition au défilement ---- */
 const vus = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); vus.unobserve(e.target); } }), { threshold: 0.18 });
 function animer(racine = document) {
-  racine.querySelectorAll('h2, .scene, .produit, .voies > a, .benefices > div, .etapes > li, .parcours > li, .reserver, .visite, .contacts > a, .un-avis, .usage p, .partenaire').forEach((n) => {
+  racine.querySelectorAll('h2, .scene, .produit, .voies > a, .benefices > div, .etapes > li, .parcours > li, .reserver, .visite, .contacts > a, .un-avis, .usage p, .partenaire, .galerie figure').forEach((n) => {
     if (n.matches('.monte, .mots')) return;
     n.classList.add(n.tagName === 'H2' ? 'mots' : 'monte');
     if (n.tagName === 'H2') mots(n);
@@ -152,22 +233,24 @@ function afficherAvis(avis, logiciels, id) {
       return el('article', { className: 'un-avis' }, etoiles(a.note), el('p', { textContent: a.texte }),
         el('p', { className: 'auteur' }, el('strong', { textContent: a.nom }), a.commerce && `, ${a.commerce}`, !id && l && el('span', { textContent: l.nom }))); }));
 }
-function formulaire(logiciels, c, id, ajouter) {
-  const f = $('avis-form'); if (!f) return;
-  f.logiciel.append(...logiciels.map((l) => el('option', { value: l.id, textContent: l.nom, selected: l.id === id })));
+function choixLogiciel(logiciels, id) {
+  const s = $('avis-form') && $('avis-form').logiciel; if (!s) return;
+  s.replaceChildren(...logiciels.map((l) => el('option', { value: l.id, textContent: l.nom, selected: l.id === id })));
   $('choix-logiciel').hidden = !!id || logiciels.length < 2;
+}
+function formulaire(trouver, c, id, ajouter) {
+  const f = $('avis-form'); if (!f) return;
   const b = f.querySelector('button'), info = f.querySelector('.note'); info.setAttribute('role', 'status');
   if (c.avisUrl) { b.replaceChildren(icone('star'), 'Publier mon avis'); info.textContent = 'Votre avis apparaît tout de suite sur cette page.'; }
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const l = logiciels.find((x) => x.id === f.logiciel.value), v = (n) => f.elements[n].value.trim();
+    const l = trouver(f.logiciel.value), v = (n) => f.elements[n].value.trim();
     const wa = lienMessage(c, `Bonjour Konektis, voici mon avis sur ${l ? l.nom : 'vos logiciels'}.\n\nNote : ${v('note')} sur 5\nNom : ${v('nom')}\nCommerce : ${v('commerce') || '-'}\nAvis : ${v('texte')}\n\nJ'accepte la publication de mon nom et de mon avis sur le site.`);
     if (!c.avisUrl) { window.open(wa, '_blank', 'noopener'); return; }
     const a = { nom: v('nom'), commerce: v('commerce'), logiciel: f.logiciel.value, note: Number(v('note')), texte: v('texte'), accord: true, site: v('site') };
     b.disabled = true; info.textContent = 'Envoi de votre avis…';
     try {
-      // text/plain : envoi simple, accepté par Google sans vérification préalable
-      const r = await fetch(c.avisUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(a) }).then((x) => x.json());
+      const r = await envoyer(c.avisUrl, { action: 'avis', ...a });
       if (!r.ok) throw new Error(r.erreur);
       ajouter({ ...a, date: new Date().toISOString() }); f.reset();
       info.textContent = 'Merci ! Votre avis est publié.';
@@ -193,15 +276,15 @@ function illustration(app) {
   if (app.visuel === 'reseau') {
     const d = el('div', { className: 'reseau', role: 'img', ariaLabel: `Schéma : accueil, médecins, caisse, laboratoire et salle d'attente reliés au serveur de la clinique` });
     d.innerHTML = `<svg viewBox="0 0 600 520" aria-hidden="true">${POSTES.map(([, , x, y], i) => `<path class="fil" d="M300 225L${x} ${y}"/><circle class="signal" r="6" style="offset-path:path('M300 225L${x} ${y}');animation-delay:${i * 0.7}s"/>`).join('')}
-      <circle class="halo" cx="300" cy="225" r="86"/><circle class="centre" cx="300" cy="225" r="62"/><use href="icones.svg?v=7#file-text" x="273" y="198" width="54" height="54"/>
-      ${POSTES.map(([ic, t, x, y]) => `<circle class="poste" cx="${x}" cy="${y}" r="42"/><use href="icones.svg?v=7#${ic}" x="${x - 18}" y="${y - 18}" width="36" height="36"/><text x="${x}" y="${y + 70}">${t}</text>`).join('')}</svg>`;
+      <circle class="halo" cx="300" cy="225" r="86"/><circle class="centre" cx="300" cy="225" r="62"/><use href="icones.svg?v=8#file-text" x="273" y="198" width="54" height="54"/>
+      ${POSTES.map(([ic, t, x, y]) => `<circle class="poste" cx="${x}" cy="${y}" r="42"/><use href="icones.svg?v=8#${ic}" x="${x - 18}" y="${y - 18}" width="36" height="36"/><text x="${x}" y="${y + 70}">${t}</text>`).join('')}</svg>`;
     return d;
   }
   return null;
 }
 function bouton(app, c) {
   const v = app.versions && app.versions[0];
-  if (v && v.lien) return el('a', { className: 'btn', href: v.lien }, icone('download'), `Télécharger la version ${v.numero}`);
+  if (v) return el('button', { type: 'button', className: 'btn', onclick: () => telecharger(app, c) }, icone('download'), `Télécharger la version ${v.numero}`);
   return el('a', { className: 'btn', href: lienMessage(c, `Bonjour, je souhaite une démonstration de ${app.nom}. Mon nom : `) }, icone('message-circle'), 'Demander une démonstration');
 }
 function carte(app) {
@@ -209,41 +292,44 @@ function carte(app) {
   return el('a', { className: 'produit', href: pageDe(app) },
     el('div', { className: 'produit-texte' }, el('span', { className: 'p-icone' }, icone(app.icone || 'app-window')), enProduction(app) && el('span', { className: 'statut', textContent: 'En production, démonstration disponible' }), el('h3', { textContent: app.nom }), el('p', { className: 'fort', textContent: app.accroche || '' }),
       el('p', { textContent: app.description }), el('span', { className: 'btn' }, enProduction(app) ? 'Voir la présentation ' : 'Voir le logiciel ', icone('arrow-right'))),
-    dessin ? el('div', { className: 'produit-dessin' }, dessin) : cap && el('div', { className: 'produit-image' }, el('img', { src: cap.image, alt: `Écran de ${app.nom}`, width: 1600, height: 1000, loading: 'lazy' })));
+    dessin ? el('div', { className: 'produit-dessin' }, dessin) : cap && el('div', { className: 'produit-image' }, photo(el('img', { loading: 'lazy' }), cap.image, `Écran de ${app.nom}`, 1600, 1000)));
 }
 function pageLogiciel(app, c) {
   document.title = `${app.nom} | Konektis`;
   document.querySelector('meta[name=description]').content = app.description;
-  $('p-icone').append(icone(app.icone || 'app-window')); $('p-nom').textContent = app.nom; $('p-accroche').textContent = app.accroche || ''; $('p-description').textContent = app.description;
-  if (enProduction(app)) {
-    ['installer', 'avis'].forEach((x) => $(x).remove()); $('p-statut').hidden = $('reserver').hidden = false;
-    $('p-actions').append(...boutonsReserver(app, c)); $('p-reserver-actions').append(...boutonsReserver(app, c));
+  $('p-icone').replaceChildren(icone(app.icone || 'app-window')); $('p-nom').textContent = app.nom; $('p-accroche').textContent = app.accroche || ''; $('p-description').textContent = app.description;
+  const prod = enProduction(app); $('installer').hidden = $('avis').hidden = prod; $('p-statut').hidden = $('reserver').hidden = !prod;
+  document.querySelector('[data-nav=avis]').href = '#avis';
+  if (prod) {
+    $('p-actions').replaceChildren(...boutonsReserver(app, c)); $('p-reserver-actions').replaceChildren(...boutonsReserver(app, c));
     $('p-reserver').textContent = `${app.nom} est encore en production, mais une démonstration est déjà possible. Écrivez-nous pour le voir fonctionner ou pour le précommander.`;
     document.querySelector('[data-nav=avis]').href = 'index.html#avis';
-  } else $('p-actions').append(bouton(app, c), app.licence ? el('a', { className: 'lien', href: lienMessage(c, `Bonjour, je souhaite acheter une licence ${app.nom}. Mon nom : `), textContent: 'Acheter une licence' }) : '');
+  } else $('p-actions').replaceChildren(bouton(app, c), app.licence ? el('a', { className: 'lien', href: lienMessage(c, `Bonjour, je souhaite acheter une licence ${app.nom}. Mon nom : `), textContent: 'Acheter une licence' }) : '');
   $('p-systeme').textContent = [app.systeme && app.systeme + '.', app.licence].filter(Boolean).join(' '); $('p-usage').textContent = app.usage || app.description;
   if (app.parcours) {
     $('parcours').hidden = false; $('p-parcours').textContent = app.parcours.titre;
-    $('p-etapes').append(...app.parcours.etapes.map((x) => el('li', {}, el('span', { className: 'p-icone' }, icone(x.icone)), el('h3', { textContent: x.titre }), el('p', { textContent: x.texte }))));
+    $('p-etapes').replaceChildren(...app.parcours.etapes.map((x) => el('li', {}, el('span', { className: 'p-icone' }, icone(x.icone)), el('h3', { textContent: x.titre }), el('p', { textContent: x.texte }))));
   }
-  const caps = app.captures || [], dessin = illustration(app);
-  if (dessin) $('p-visuel').append(dessin); else if (caps[0]) $('p-visuel').append(el('img', { className: 'ecran', src: caps[0].image, alt: `Écran principal de ${app.nom}`, width: 1600, height: 1000 }));
+  if (app.etapes) $('p-installer').replaceChildren(...app.etapes.map((x) => el('li', {}, icone(x.icone), el('h3', { textContent: x.titre }), el('p', { textContent: x.texte }))));
+  const caps = app.captures || [], dessin = illustration(app); $('p-visuel').replaceChildren();
+  if (dessin) $('p-visuel').append(dessin); else if (caps[0]) $('p-visuel').append(photo(el('img', { className: 'ecran' }), caps[0].image, `Écran principal de ${app.nom}`, caps[0].largeur || 1600, caps[0].hauteur || 1000));
   if (app.id === 'gestion-de-caisse-pro') $('p-visuel').append(el('img', { className: 'ticket', src: 'images/ticket.webp', alt: 'Ticket de caisse imprimé par le logiciel', width: 416, height: 720 }));
-  $('p-benefices').append(...(app.benefices || []).map((b) => el('div', {}, icone(b.icone), el('h3', { textContent: b.titre }), el('p', { textContent: b.texte }))));
+  $('p-benefices').replaceChildren(...(app.benefices || []).map((b) => el('div', {}, icone(b.icone), el('h3', { textContent: b.titre }), el('p', { textContent: b.texte }))));
   // Visite des écrans
   const fig = $('p-ecran'), img = fig.querySelector('img'), txt = fig.querySelector('figcaption');
   const montrer = (i, focus) => {
     [...$('p-onglets').children].forEach((o, j) => { o.setAttribute('aria-selected', j === i); o.tabIndex = j === i ? 0 : -1; if (j === i && focus) o.focus(); });
     fig.classList.remove('change'); void fig.offsetWidth; fig.classList.add('change');
-    img.src = caps[i].image; img.alt = `Écran : ${caps[i].titre}`; txt.textContent = caps[i].texte; fig.setAttribute('aria-labelledby', 'o' + i);
+    photo(img, caps[i].image, `Écran : ${caps[i].titre || app.nom}`, caps[i].largeur || 1600, caps[i].hauteur || 1000); txt.textContent = caps[i].texte; fig.setAttribute('aria-labelledby', 'o' + i);
   };
+  $('ecrans').hidden = !caps.length;
   if (caps.length) {
-    $('p-onglets').append(...caps.map((x, i) => { const b = el('button', { type: 'button', id: 'o' + i, textContent: x.titre }); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'p-ecran'); b.onclick = () => montrer(i); return b; }));
-    $('p-onglets').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = [...$('p-onglets').children].indexOf(document.activeElement); montrer((i + d + caps.length) % caps.length, true); });
+    $('p-onglets').replaceChildren(...caps.map((x, i) => { const b = el('button', { type: 'button', id: 'o' + i, textContent: x.titre || `Écran ${i + 1}` }); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'p-ecran'); b.onclick = () => montrer(i); return b; }));
+    $('p-onglets').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = [...$('p-onglets').children].indexOf(document.activeElement); montrer((i + d + caps.length) % caps.length, true); };
     montrer(0);
-  } else $('ecrans').hidden = true;
-  if ($('p-versions')) $('p-versions').append(...(app.versions || []).map((v) => el('li', {}, el('strong', { textContent: `Version ${v.numero}` }), v.date && el('span', { textContent: dateFr(v.date) }),
-    v.nouveautes && el('ul', {}, ...v.nouveautes.map((n) => el('li', { textContent: n }))), v.lien && el('a', { href: v.lien, textContent: 'Télécharger' }))));
+  }
+  $('p-versions').replaceChildren(...(app.versions || []).map((v) => el('li', {}, el('strong', { textContent: `Version ${v.numero}` }), v.date && el('span', { textContent: dateFr(v.date) }),
+    v.nouveautes && el('ul', {}, ...v.nouveautes.map((n) => el('li', { textContent: n }))), v === app.versions[0] && el('button', { type: 'button', className: 'btn', onclick: () => telecharger(app, c) }, icone('download'), 'Télécharger'))));
 }
 function contacts(c) {
   document.querySelectorAll('[data-message]').forEach((a) => { a.href = lienMessage(c, a.dataset.message); });
@@ -254,23 +340,40 @@ function contacts(c) {
 }
 
 function partenaires(liste) {
-  document.querySelectorAll('[data-partenaires]').forEach((z) => z.append(...liste.map((p) => el('figure', { className: 'partenaire' },
-    el('div', {}, el('img', { src: p.logo, alt: `Logo : ${p.nom}`, width: p.largeur, height: p.hauteur })), el('figcaption', {}, el('strong', { textContent: p.nom }), p.type && el('span', { textContent: p.type }), p.texte && el('p', { textContent: p.texte }))))));
+  document.querySelectorAll('[data-partenaires]').forEach((z) => { z.replaceChildren(...liste.map((p) => el('figure', { className: 'partenaire' },
+    el('div', {}, photo(el('img'), p.image, `Logo : ${p.titre}`, p.largeur, p.hauteur)), el('figcaption', {}, el('strong', { textContent: p.titre }), p.type && el('span', { textContent: p.type }), p.texte && el('p', { textContent: p.texte })))));
+    if (z.parentNode.id === 'partenaires') z.parentNode.hidden = !liste.length; });
+}
+function galerie(liste) {
+  if (!$('galerie')) return; $('galerie').hidden = !liste.length;
+  $('p-galerie').replaceChildren(...liste.map((x) => el('figure', {}, photo(el('img', { loading: 'lazy' }), x.image, x.titre || 'Photo de Konektis', x.largeur, x.hauteur), (x.titre || x.texte) && el('figcaption', {}, x.titre && el('strong', { textContent: x.titre }), x.texte && el('span', { textContent: x.texte })))));
 }
 
 document.querySelectorAll('[data-rubans]').forEach(rubans); lettres(); defilement(); animer();
-Promise.all([lire('logiciels.json'), lire('avis.json').catch(() => [])]).then(([d, avis]) => {
-  const c = { ...d.contact, avisUrl: d.avisUrl }, apps = d.logiciels; contacts(c); partenaires(d.partenaires || []);
-  if (document.body.dataset.page === 'partenaires') { animer(); return; }
-  let id = '';
-  if (document.body.dataset.page === 'logiciel') {
-    const app = apps.find((a) => a.id === new URLSearchParams(location.search).get('nom')) || apps[0];
-    id = app.id; pageLogiciel(app, c);
-  } else $('liste').replaceChildren(...apps.map(carte));
-  const montrer = () => { afficherAvis(avis, apps, id); animer(); };
-  formulaire(apps.filter((a) => !enProduction(a)), c, id, (a) => { avis.push(a); montrer(); $('avis-liste').scrollIntoView({ block: 'center' }); });
-  montrer();
-  if (c.avisUrl) fetch(c.avisUrl).then((r) => r.json()).then((r) => { avis.push(...(r.avis || []).filter((a) => !avis.some((b) => b.nom === a.nom && b.texte === a.texte))); montrer(); }).catch((e) => console.warn('Avis indisponibles', e));
+Promise.all([lire('logiciels.json'), lire('avis.json').catch(() => [])]).then(([base, avis]) => {
+  avisUrl = base.avisUrl; const c = { ...base.contact, avisUrl }, page = document.body.dataset.page; let d, contenu = {}, id = '';
+  try { contenu = JSON.parse(memo.lire('contenu')) || {}; } catch { /* mémoire abîmée */ }
+  const app = () => d.logiciels.find((a) => a.id === new URLSearchParams(location.search).get('nom')) || d.logiciels[0];
+  const montrerAvis = () => { if (page !== 'partenaires') afficherAvis(avis, d.logiciels, id); animer(); };
+  // "sur" : la réponse du panneau est arrivée. Les logos et les photos l'attendent, pour ne jamais montrer une image retirée.
+  const montrer = (sur) => {
+    d = avecContenu(base, contenu);
+    if (page === 'logiciel') { id = app().id; pageLogiciel(app(), c); } else if (page !== 'partenaires') $('liste').replaceChildren(...d.logiciels.map(carte));
+    if (sur) { partenaires(d.partenaires); galerie(d.galerie); }
+    choixLogiciel(d.logiciels.filter((a) => !enProduction(a)), id); montrerAvis();
+  };
+  contacts(c); montrer(!avisUrl);
+  formulaire((x) => d.logiciels.find((a) => a.id === x), c, id, (a) => { avis.push(a); montrerAvis(); $('avis-liste').scrollIntoView({ block: 'center' }); });
+  if (avisUrl) {
+    let fait = false; const attente = setTimeout(() => { fait = true; partenaires(d.partenaires); galerie(d.galerie); animer(); }, 6000);
+    fetch(avisUrl).then((r) => r.json()).then((r) => {
+      if (!r.ok) throw new Error(r.erreur);
+      clearTimeout(attente); avis.push(...(r.avis || []).filter((a) => !avis.some((b) => b.nom === a.nom && b.texte === a.texte)));
+      const recu = r.contenu || {}, json = JSON.stringify(recu), change = json !== JSON.stringify(contenu); memo.garder('contenu', json); contenu = recu;
+      if (change) montrer(true); else { if (!fait) { partenaires(d.partenaires); galerie(d.galerie); } montrerAvis(); }
+    }).catch((e) => { console.warn('Avis indisponibles', e); if (!fait) { clearTimeout(attente); partenaires(d.partenaires); galerie(d.galerie); animer(); } });
+  }
+  compter(page === 'logiciel' ? id : page || 'accueil');
   // Les liens directs (#avis…) retrouvent leur place une fois le contenu chargé
   if (location.hash.length > 1 && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
 }).catch((e) => { console.error(e); if ($('liste')) $('liste').textContent = 'La liste n\'a pas pu être chargée. Rechargez la page pour réessayer.'; });
